@@ -1,0 +1,6 @@
+target/
+*.jar
+application.properties
+target/
+*.jar
+application.properties

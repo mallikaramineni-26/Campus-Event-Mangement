@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('QR Scan Check-in')}"></head>
+
+<body class="dashboard-body">
+
+    <th:block th:replace="~{fragments/layout :: admin-nav(${admin})}"></th:block>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1><i class="fas fa-qrcode"></i> Event Check-in</h1>
+                <p class="page-subtitle">Scan student QR code to mark attendance.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flash-messages}"></div>
+
+        <div th:if="${errorMsg}" class="alert alert-danger" th:text="${errorMsg}"></div>
+
+        <div class="form-card">
+            <form th:action="@{/admin/scan}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <div class="form-group">
+                    <label for="qrContent">QR Content (Format: eventId-userId)</label>
+                    <input type="text" id="qrContent" name="qrContent" class="form-control" required autofocus placeholder="e.g. 1-5" />
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-check-circle"></i> Check-in Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>
